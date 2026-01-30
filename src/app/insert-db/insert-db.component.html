@@ -1,0 +1,26 @@
+<p>insert-db works!</p>
+<h1>Student Insert Details</h1>
+<div>
+    <div>
+        <label> Name:
+            <input type="text" [(ngModel)]="studentData.Name" placeholder="Name" id="uname" 
+            name="uname" required #uname="ngModel"/>
+            <span *ngIf="uname.invalid" class="text-danger">
+               * 
+            </span>
+        </label>
+        <br>
+        <label> Age:
+            <input type="number" [(ngModel)]="studentData.Age" placeholder="Age" [min]="18" [max]="80"/>
+        </label>
+        <br>
+        <label> Mark:
+            <input type="number" [(ngModel)]="studentData.Mark" placeholder="Mark" required />
+        </label>
+        <br>
+    </div>
+    <button (click)="addstudentdata()">Save</button>
+</div>
+<br>
+<button routerLink="/all"> Display All </button>
+<a [routerLink]="['/all']">Display All</a>

@@ -1,0 +1,33 @@
+<h1>All Student Details</h1>
+<button routerLink="/ins"> Insert New Details </button>
+<a [routerLink]="['/ins']">Insert New Details</a>
+<div class="container">
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Age</th>
+                <th>Mark</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let p of Getdata">
+                <td>{{p.Name}}</td>
+                <td>{{p.Age}}</td>
+                <td>{{p.Mark}}</td>
+                <td>
+                    <a [routerLink]="['/details', p.Id]">Details</a>
+                    </td>
+                    <!-- <td>
+                    <button routerLink="/details/{{p.Id}}">Details</button>
+                </td> -->
+                <!-- <td>
+                    <a (click)="delete(p.Id)">Delete</a>
+                </td>
+                <td>
+                    <a [routerlink]="['/editdetails', p.Id]">Edit</a>
+                </td> -->
+            </tr>
+        </tbody>
+    </table>
+</div>
